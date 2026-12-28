@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAX ULTRA X</title>
+<style>
+:root{--c:#00cfff;--c2:#0057ff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 40%,#06245c,#010817 65%);color:white;font-family:Arial;padding:6px}
+.screen{height:100%;display:flex;flex-direction:column;gap:8px}
+#settings,#pvps,#sensibilidad{display:none;overflow-y:auto}
+.box{background:linear-gradient(180deg,#06245cee,#020d2bee);border:2px solid var(--c);border-radius:16px;padding:10px 12px;box-shadow:0 0 10px var(--c)}
+.small{color:#b9d9ff;font-size:13px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid var(--c);border-radius:20px;padding:4px 14px;background:var(--c2);font-weight:bold}
+.pill2{border:1px solid var(--c);border-radius:20px;padding:4px 8px;font-size:11px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));display:grid;place-items:center;font-weight:bold}
+.big{font-size:22px;font-weight:bold;margin:5px 0}
+.bar{height:6px;background:#021633;border-radius:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:76%;background:var(--c)}
+.add{background:#062a5e;color:white;border:1px solid var(--c);border-radius:20px;padding:7px 12px;white-space:nowrap;font-size:13px}
+.floatAdd{float:right}
+.title{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px;gap:8px}
+.game{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:bold;color:white;text-align:left;width:100%;padding:9px 12px}
+.gameIcon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--c),var(--c2));display:grid;place-items:center;font-size:24px}
+.spacer{flex:1;min-height:4px}
+.actions{display:flex;gap:8px}
+.actions button{flex:1;background:#06245c;color:white;border:2px solid var(--c);border-radius:15px;padding:11px 6px;font-size:16px;font-weight:bold}
+.actions .skins{flex:.65}
+nav{display:flex;gap:7px;align-items:center}
+nav button{background:#06245c;color:white;border:2px solid var(--c);border-radius:15px;padding:10px;font-size:16px}
+nav .active{background:var(--c2);font-weight:bold;padding:10px 16px}
+.navMid{flex:1;display:flex;justify-content:space-around;background:#06245c;border:2px solid var(--c);border-radius:18px;padding:3px}
+.navMid button{border:none;background:none}
+.modal{display:none;position:fixed;inset:0;background:#010817f5;padding:16px;z-index:9;text-align:center;overflow-y:auto}
+.modal h2{color:var(--c);margin:20px 0 10px}
+.empty{border:2px dashed var(--c);border-radius:18px;padding:35px 15px;margin:20px 0;color:#b9d9ff;line-height:1.6}
+.close{width:100%;padding:15px;background:var(--c2);color:white;border:none;border-radius:14px;font-size:17px;font-weight:bold;margin-top:12px}
+.optionBtn{width:100%;display:flex;justify-content:space-between;align-items:center;background:#06245c;color:white;border:2px solid var(--c);border-radius:16px;padding:16px;margin-top:11px;font-size:16px;font-weight:bold;text-align:left}
+.dot{width:27px;height:27px;border-radius:50%;border:2px solid white}
+#drawer{display:none;position:fixed;inset:0;background:#000000aa;z-index:20}
+#drawerPanel{width:92%;max-width:430px;height:100%;background:#020d24;padding:16px 12px;overflow-y:auto}
+.drawerTop{display:flex;justify-content:space-between;border-bottom:2px solid #334;padding-bottom:12px;margin-bottom:14px}
+.drawerTop h2{font-size:34px}
+.xBtn{width:56px;height:56px;border-radius:15px;background:#071633;color:white;border:2px solid white;font-size:22px}
+.menuItem{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:#071633;color:white;border:2px solid var(--c);border-radius:16px;padding:18px 14px;margin-bottom:12px;font-size:19px;font-weight:bold}
+.connected{color:#22c55e;font-weight:bold;margin-top:7px}
+.timer{font-size:38px;font-weight:bold;margin:10px 0}
+.stats{display:flex;gap:9px}
+.stats div{flex:1;text-align:center;border:2px solid var(--c);border-radius:20px;padding:10px 4px;background:#041b3d}
+.stats small{color:#b9d9ff}.stats b{display:block;font-size:18px;margin-top:4px}
+.settingRow{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:white;font-size:16px;padding:17px 2px;text-align:left}
+input[type=color]{width:100%;height:54px;border:2px solid var(--c);border-radius:16px;background:#06245c;margin-top:12px}
+.pvpTop{display:flex;gap:10px}
+.backBtn{width:62px;min-height:54px;border-radius:16px;background:#071633;color:white;border:2px solid var(--c);font-size:26px}
+.rankingBtn{flex:1;border-radius:16px;background:linear-gradient(180deg,#3a2c00,#171100);color:#ffd700;border:2px solid #ffd700;font-size:20px;font-weight:900}
+.regionBtn{flex:1;border-radius:28px;background:#041b3d;color:white;border:2px solid var(--c);font-size:18px;font-weight:bold}
+.pvpLogo{position:relative;text-align:center;padding:48px 0 38px}
+.pvpLogo:before{content:"";position:absolute;inset:8px 55px;border:2px solid var(--c);border-radius:50%;transform:rotate(-24deg);opacity:.75}
+.pvpLogo:after{content:"";position:absolute;inset:42px 25px;border:1px solid #ff3355;border-radius:50%;transform:rotate(-7deg);opacity:.6}
+.pvpLogo h1{position:relative;z-index:1;font-size:46px;font-style:italic;line-height:.95;text-shadow:0 0 18px var(--c)}
+.pvpLogo h1 span{color:var(--c)}
+.pvpStats{display:flex;gap:12px}
+.pvpStats div{flex:1;text-align:center;border-radius:18px;padding:15px 6px;background:#041b3d}
+.wins{border:2px solid var(--c)}.wins b{font-size:29px;color:var(--c)}
+.regionBox{border:2px solid #ff3355}.regionBox b{font-size:25px;color:#ff7b93}
+.pvpStats small{display:block;color:#b9c7dd;font-weight:bold;margin-top:5px}
+.preset{border:2px solid var(--c);border-radius:20px;padding:17px;background:#03142e;line-height:1.45}
+.preset h3{color:var(--c);font-size:18px;margin-bottom:11px}
+.preset p{font-size:20px;font-weight:bold}
+.searchBtn{width:100%;padding:19px;border-radius:20px;border:2px solid var(--c);background:linear-gradient(90deg,var(--c),var(--c2));color:white;font-size:23px;font-weight:900}
+/* SENSIBILIDAD */
+.sensTitle{flex:1;text-align:center;border:2px solid var(--c);border-radius:16px;background:#041b3d;padding:14px 6px;font-size:19px;font-weight:900;box-shadow:0 0 10px var(--c)}
+.presetCard{border:2px solid var(--c);border-radius:18px;padding:14px;background:linear-gradient(180deg,#06245cee,#020d2bee);box-shadow:0 0 10px var(--c)}
+.presetCard h3{font-size:23px;margin-bottom:7px}
+.presetCard h3 span{color:var(--c)}
+.presetValues{font-size:16px;font-weight:bold;line-height:1.5;color:#dbeafe}
+.presetCode{margin-top:8px;color:var(--c);font-weight:bold;letter-spacing:1px}
+.copyBtn{width:100%;margin-top:12px;padding:14px;border-radius:14px;border:2px solid var(--c);background:linear-gradient(90deg,var(--c),var(--c2));color:white;font-size:18px;font-weight:900}
+.copyAllBtn{width:100%;padding:17px;border-radius:18px;border:2px solid #ffd700;background:linear-gradient(180deg,#3a2c00,#171100);color:#ffd700;font-size:20px;font-weight:900;box-shadow:0 0 12px #ffd70088}
+
+/* NUEVO: GENERADOR POR DISPOSITIVO */
+.generatorBox{border:2px solid var(--c);border-radius:18px;padding:15px;background:linear-gradient(180deg,#06245cee,#020d2bee);box-shadow:0 0 10px var(--c)}
+.generatorBox h3{color:var(--c);font-size:20px;margin-bottom:12px}
+.generatorBox label{display:block;color:#b9d9ff;margin:13px 0 6px;font-size:14px;font-weight:bold}
+.generatorBox select,.generatorBox input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--c);background:#041b3d;color:white;font-size:16px;outline:none}
+.generatorBox select option{background:#041b3d;color:white}
+.generateBtn{width:100%;margin-top:16px;padding:16px;border:2px solid var(--c);border-radius:15px;background:linear-gradient(90deg,var(--c),var(--c2));color:white;font-size:19px;font-weight:900}
+.generatedResult{display:none;margin-top:14px;padding:14px;border:1px solid var(--c);border-radius:14px;background:#010817;line-height:1.8;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<div id="home" class="screen" style="display:flex">
+<div class="box row"><span class="avatar">M</span><span>Max V10</span><span class="pill">Rmk</span><span class="pill2">u_VSBxiA64ma5KgPPD</span><span class="pill2">🟢 415</span></div>
+<div class="box"><button class="add floatAdd" onclick="a('Agregar créditos')">+ Agregar</button>
+<div class="small">Ⓒ Tus créditos</div><div class="big">152 / 200</div><div class="bar"><i></i></div></div>
+<div class="box"><div class="small">Ⓒ Créditos de Trade</div>
+<div class="big">0 / sin límite</div><div class="bar"><i style="width:100%;background:white"></i></div>
+<div class="small" style="margin-top:6px">Saldo de Trade actualizado</div></div>
+<div class="title"><span>BIBLIOTECA DE JUEGOS</span>
+<button class="add" onclick="openModal('modalApps')">+ Agregar juego</button></div>
+<button class="box game" onclick="a('Free Fire')"><span class="gameIcon">🔥</span>Free Fire</button>
+<div class="spacer"></div>
+<div class="actions">
+<button onclick="a('Chat')">💬 Chat</button>
+<button onclick="a('Inventario')">🎒 Inventario</button>
+<button class="skins" onclick="a('Skins')">👤 Skins</button>
+</div>
+<nav><button onclick="openMenu()">☰</button>
+<div class="navMid"><button class="active">🎮 Juegos</button>
+<button onclick="a('Perfil')">👤</button><button onclick="showSettings()">⚙️</button></div>
+<button onclick="a('Sonido')">🔊</button></nav>
+</div>
+
+<div id="settings" class="screen">
+<div class="box"><div class="row"><span class="avatar">M</span><span>Max V10</span><span class="pill">Rmk</span><span class="pill2">u_VSBxiA64ma5KgPPD</span><span class="pill2">🟢 415</span></div>
+<div class="connected">✓ Conectado</div></div>
+<div class="box"><div class="row" style="justify-content:space-between"><span>Servicio activo</span><span class="pill2">● Conectado</span></div>
+<div class="timer" id="timer">00:00:00</div>
+<div class="stats"><div><small>PID</small><b>21195</b></div><div><small>UID</small><b>2000</b></div><div><small>VER</small><b>1.1</b></div></div></div>
+<div class="box"><div class="small">Ajustes básicos</div>
+<button class="settingRow" onclick="a('Administrar controles')"><span>Administrar controles</span><span>›</span></button>
+<button class="settingRow" onclick="a('Ajustes adicionales')"><span>Ajustes adicionales</span><span>›</span></button>
+<button class="settingRow" onclick="openColor()"><span>🎨 Color</span><span class="small"><span id="currentColor">🌈 RGB</span> ›</span></button>
+<button class="settingRow" onclick="openLanguage()"><span>Idioma</span><span class="small"><span id="currentLang">🇲🇽 Español</span> ›</span></button></div>
+<div class="box"><div class="small">Canal oficial</div>
+<button class="settingRow" onclick="a('WhatsApp')">WhatsApp <span>›</span></button></div>
+<div class="spacer"></div>
+<nav><button onclick="openMenu()">☰</button>
+<div class="navMid"><button onclick="showHome()">🎮</button><button onclick="a('Perfil')">👤</button>
+<button class="active">⚙️ Ajustes</button></div>
+<button onclick="a('Sonido')">🔊</button></nav>
+</div>
+
+<div id="pvps" class="screen">
+<div class="pvpTop">
+<button class="backBtn" onclick="showHome()">←</button>
+<button class="rankingBtn" onclick="a('RANKING')">🏆 RANKING</button>
+<button class="regionBtn" onclick="a('Editar región')">null · null ✎</button>
+</div>
+<div class="pvpLogo"><h1>MAX<br><span>ULTRA X</span></h1></div>
+<div class="pvpStats">
+<div class="wins"><b>0</b><small>VICTORIAS</small></div>
+<div class="regionBox"><b>null</b><small>REGIÓN · null</small></div>
+</div>
+<div class="preset">
+<h3>TU PRESET DEL MENÚ LISTO PARA PvP</h3>
+<p>Modo: iPhone · X: 3.62 · Y: 3.39 · Acel: 200.0 (ON)</p>
+<p>Preset Menú: POCO 2511FPC34G · HS</p>
+<p>Código: ALJ-ZLUDVAH</p>
+</div>
+<div class="spacer"></div>
+<button class="searchBtn" onclick="a('Buscar partida')">⚔️ Buscar partida</button>
+</div>
+
+<!-- GENERADOR SENSIBILIDAD -->
+<div id="sensibilidad" class="screen">
+<div class="pvpTop">
+<button class="backBtn" onclick="showHome()">←</button>
+<div class="sensTitle">🎚️ GENERADOR<br>SENSIBILIDAD</div>
+</div>
+<p class="small" style="text-align:center">Crea tu preset y cópialo para pegarlo en la nubecita MAX ULTRA dentro del juego</p>
+
+<!-- NUEVO GENERADOR: MARCA, MODELO, TIPO E INTENSIDAD -->
+<div class="generatorBox">
+<h3>📱 GENERADOR POR DISPOSITIVO</h3>
+<label for="deviceBrand">1. Selecciona la marca</label>
+<select id="deviceBrand" onchange="updateModels()">
+<option value="">Seleccionar marca</option>
+<option>Samsung</option><option>Xiaomi</option><option>Redmi</option><option>POCO</option>
+<option>Apple</option><option>Motorola</option><option>OPPO</option><option>Realme</option>
+<option>Vivo</option><option>Honor</option><option>Huawei</option><option>Tecno</option>
+<option>Infinix</option><option>OnePlus</option><option>Google Pixel</option><option>ASUS</option>
+<option>Lenovo</option><option>ZTE</option><option>Nokia</option><option>Nothing</option>
+<option>Otra marca</option>
+</select>
+
+<label for="deviceModel">2. Escribe o selecciona tu modelo</label>
+<input id="deviceModel" list="deviceModels" placeholder="Ej. Galaxy Tab A11+">
+<datalist id="deviceModels"></datalist>
+
+<label for="deviceStyle">3. Selecciona tu sensibilidad</label>
+<select id="deviceStyle">
+<option value="Normal">Normal</option>
+<option value="iPhone">iPhone</option>
+<option value="HS">HS</option>
+<option value="Astro">Astro</option>
+</select>
+
+<label for="deviceLevel">4. ¿Qué intensidad quieres?</label>
+<select id="deviceLevel">
+<option value="Alta">Alta</option>
+<option value="Equilibrada" selected>Equilibrada</option>
+<option value="Baja">Baja</option>
+</select>
+
+<button class="generateBtn" type="button" onclick="createDevicePreset()">⚡ CREAR PRESET</button>
+<div id="generatedResult" class="generatedResult" aria-live="polite"></div>
+</div>
+
+<div id="presetList" style="display:flex;flex-direction:column;gap:10px"></div>
+<button class="copyAllBtn" onclick="copyAllPresets()">📋 Copiar todos los presets</button>
+</div>
+
+<div id="modalApps" class="modal">
+<h2>Selecciona una app</h2>
+<p class="small">Elige la app que quieres usar con MAX ULTRA X</p>
+<div class="empty">📱<br><br>Aquí aparecerán todas las apps instaladas de la persona que descargue la app.<br><br><b>Esto se activa al pasarlo a Android Studio.</b></div>
+<button class="close" onclick="closeModal('modalApps')">Cerrar</button>
+</div>
+
+<div id="modalLang" class="modal"><h2>Selecciona tu país e idioma</h2>
+<div id="langList"></div><button class="close" onclick="closeModal('modalLang')">Cerrar</button></div>
+
+<div id="modalColor" class="modal"><h2>Elige tu color</h2>
+<p class="small">Este color se pone en toda la app</p>
+<div id="colorList"></div><input type="color" value="#00cfff" onchange="setCustomColor(this.value)">
+<button class="close" onclick="closeModal('modalColor')">Cerrar</button></div>
+
+<div id="drawer"><div id="drawerPanel">
+<div class="drawerTop"><div><small>MAX ULTRA</small><h2>Menú</h2></div>
+<button class="xBtn" onclick="closeMenu()">✕</button></div>
+<div id="menuList"></div>
+</div></div>
+
+<script>
+function storeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function storeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* PRESETS SENSIBILIDAD */
+var presets=[
+{icon:'📱',name:'iPhone',x:'3.62',y:'3.39',acel:'200.0 (ON)',code:'MAX-IPHONE-362'},
+{icon:'🎮',name:'Normal',x:'2.85',y:'2.70',acel:'150.0 (ON)',code:'MAX-NORMAL-285'},
+{icon:'🎯',name:'HS',x:'3.90',y:'3.65',acel:'220.0 (ON)',code:'MAX-HS-390'},
+{icon:'🚀',name:'Astro',x:'4.25',y:'4.00',acel:'250.0 (ON)',code:'MAX-ASTRO-425'}
+];
+function presetText(p){
+ return 'MAX ULTRA X | Preset '+p.name+' | Modo: '+p.name+' | X: '+p.x+' | Y: '+p.y+' | Acel: '+p.acel+' | Código: '+p.code;
+}
+var presetHtml='';
+for(var i=0;i<presets.length;i++){
+ presetHtml+='<div class="presetCard"><h3>'+presets[i].icon+' Preset <span>'+presets[i].name+'</span></h3>'
+ +'<div class="presetValues">Modo: '+presets[i].name+' · X: '+presets[i].x+' · Y: '+presets[i].y+'<br>Acel: '+presets[i].acel+'</div>'
+ +'<div class="presetCode">Código: '+presets[i].code+'</div>'
+ +'<button class="copyBtn" onclick="copyPreset('+i+')">📋 Copiar preset '+presets[i].name+'</button></div>';
+}
+document.getElementById('presetList').innerHTML=presetHtml;
+
+function copyText(text,msg){
+ function done(){alert(msg+'\n\n'+text)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text);done()});
+ }else{fallbackCopy(text);done()}
+}
+function fallbackCopy(text){
+ var ta=document.createElement('textarea');
+ ta.value=text;document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy')}catch(e){}
+ document.body.removeChild(ta);
+}
+function copyPreset(i){copyText(presetText(presets[i]),'✅ Preset '+presets[i].name+' copiado')}
+function copyAllPresets(){
+ var all='';
+ for(var i=0;i<presets.length;i++){all+=presetText(presets[i])+'\n'}
+ copyText(all,'✅ Todos los presets copiados');
+}
+
+/* NUEVO: CATÁLOGO DE MODELOS Y GENERADOR */
+var deviceCatalog={
+ Samsung:['Galaxy A06','Galaxy A15','Galaxy A16','Galaxy A25','Galaxy A35','Galaxy A55','Galaxy S23','Galaxy S24','Galaxy S25','Galaxy Tab A9','Galaxy Tab A9+','Galaxy Tab A11+','Galaxy Tab S9','Galaxy Tab S10'],
+ Xiaomi:['Xiaomi 12','Xiaomi 13','Xiaomi 14','Xiaomi 14T','Xiaomi 15','Xiaomi 15T'],
+ Redmi:['Redmi 12','Redmi 13','Redmi 14C','Redmi Note 13','Redmi Note 14 4G','Redmi Note 14 Pro','Redmi Note 14 Pro+','Redmi Note 15'],
+ POCO:['POCO M6','POCO M7','POCO X6','POCO X7','POCO X7 Pro','POCO F6','POCO F7','POCO F7 Pro'],
+ Apple:['iPhone 11','iPhone 12','iPhone 13','iPhone 14','iPhone 15','iPhone 16','iPhone 17','iPhone SE'],
+ Motorola:['Moto G24','Moto G34','Moto G54','Moto G84','Moto Edge 40','Moto Edge 50','Moto G Power'],
+ OPPO:['OPPO A38','OPPO A58','OPPO A78','OPPO Reno 11','OPPO Reno 12','OPPO Reno 13','OPPO Reno 14'],
+ Realme:['Realme C55','Realme C67','Realme 12','Realme 13','Realme GT 6','Realme GT 7'],
+ Vivo:['Vivo Y27','Vivo Y36','Vivo Y100','Vivo V30','Vivo V40','Vivo V50'],
+ Honor:['Honor X7b','Honor X8b','Honor X9b','Honor X9c','Honor 200','Honor Magic 6','Honor Magic 7'],
+ Huawei:['Huawei Nova 11','Huawei Nova 12','Huawei Nova 13','Huawei P60','Huawei Pura 70','Huawei Mate 60'],
+ Tecno:['Tecno Spark 20','Tecno Spark 30','Tecno Pova 5','Tecno Pova 6','Tecno Camon 30','Tecno Camon 40'],
+ Infinix:['Infinix Hot 40','Infinix Hot 50','Infinix Note 40','Infinix Note 50','Infinix GT 20 Pro'],
+ OnePlus:['OnePlus 11','OnePlus 12','OnePlus 13','OnePlus Nord 3','OnePlus Nord 4'],
+ 'Google Pixel':['Pixel 7','Pixel 8','Pixel 9','Pixel 10'],
+ ASUS:['ROG Phone 7','ROG Phone 8','ROG Phone 9'],
+ Lenovo:['Tab M10','Tab M11','Legion Y700'],
+ ZTE:['Blade V50','Blade A55','Nubia Neo'],
+ Nokia:['G22','G42','G60'],
+ Nothing:['Nothing Phone 2','Nothing Phone 2a','Nothing Phone 3']
+};
+
+function updateModels(){
+ var brand=document.getElementById('deviceBrand').value;
+ var list=document.getElementById('deviceModels');
+ list.innerHTML='';
+ var models=deviceCatalog[brand]||[];
+ models.forEach(function(model){
+  var option=document.createElement('option');
+  option.value=model;
+  list.appendChild(option);
+ });
+}
+
+function escapePreset(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+
+function createDevicePreset(){
+ var brand=document.getElementById('deviceBrand').value;
+ var model=document.getElementById('deviceModel').value.trim();
+ var style=document.getElementById('deviceStyle').value;
+ var level=document.getElementById('deviceLevel').value;
+
+ if(!brand){alert('Selecciona la marca de tu dispositivo');return}
+ if(!model){alert('Escribe el modelo de tu dispositivo');return}
+
+ var base={
+  Normal:{x:2.85,y:2.70,ac
